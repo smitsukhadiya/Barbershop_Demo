@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xquisite Blendz Barbershop | Abilene, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --gold-dark: #8a6a20;
+    --white: #f5f2ee;
+    --gray: #888;
+    --border: rgba(201, 168, 76, 0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 4rem 5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .barber-pole {
+    width: 180px;
+    height: 500px;
+    border-radius: 90px;
+    background: repeating-linear-gradient(
+      45deg,
+      #cc0000 0px,
+      #cc0000 20px,
+      #ffffff 20px,
+      #ffffff 40px,
+      #0000cc 40px,
+      #0000cc 60px,
+      #ffffff 60px,
+      #ffffff 80px
+    );
+    opacity: 0.08;
+    position: absolute;
+    right: 15%;
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    from { background-position: 0 0; }
+    to { background-position: 0 200px; }
+  }
+
+  .hero-visual-box {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 480px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark2);
+    overflow: hidden;
+  }
+
+  .hero-visual-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .scissors-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+  }
+
+  .hero-visual-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-visual-box p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-tag-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag-line::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 580px; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6.5rem;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+  .hero h1 .outline {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 3rem; }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .h-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1;
+  }
+
+  .h-stat-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 20s linear infinite;
+    gap: 3rem;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ticker-dot {
+    width: 5px; height: 5px;
+    background: var(--black);
+    border-radius: 50%;
+    opacity: 0.4;
+    display: inline-block;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 7rem 4rem;
+    background: var(--dark);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { background: var(--dark2); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .service-price small {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem;
+    color: var(--gray);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    padding: 6rem 4rem;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-left { position: relative; }
+
+  .about-visual {
+    width: 100%;
+    height: 420px;
+    background: var(--dark2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .about-visual-icon { font-size: 5rem; position: relative; z-index: 1; }
+
+  .about-visual p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--black);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+
+  .about-badge strong { font-size: 1.6rem; display: block; }
+
+  .about-right h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-right h2 span { color: var(--gold); }
+
+  .about-right p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .about-features { display: flex; flex-direction: column; gap: 1rem; }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  .feature-check {
+    width: 24px; height: 24px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 7rem 4rem;
+    background: var(--dark);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .testimonial-card:hover { border-color: rgba(201,168,76,0.5); }
+
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: rgba(245,242,238,0.8);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1rem;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+
+  .author-location {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 7rem 4rem;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .booking-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .booking-left h2 span { color: var(--gold); }
+
+  .booking-left p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(245,242,238,0.8);
+    font-size: 0.9rem;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .booking-form {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .booking-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input::placeholder { color: var(--gray); }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+
+  .form-group select option { background: var(--dark2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  .footer-social { display: flex; gap: 0.8rem; }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+
+  .social-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--border); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag-line { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero h1 { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-desc { animation: fadeUp 0.6s ease 0.3s both; }
+  .hero-btns { animation: fadeUp 0.6s ease 0.4s both; }
+  .hero-stats { animation: fadeUp 0.6s ease 0.5s both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 1.5rem 4rem; min-height: auto; }
+    .hero h1 { font-size: 4rem; }
+    .hero-visual-box { display: none; }
+    .services { padding: 4rem 1.5rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-strip { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    .testimonials { padding: 4rem 1.5rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">✂️</div>
+    <div class="logo-text">Xquisite <span>Blendz</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag-line">Abilene's Premier Barbershop</div>
+    <h1>
+      FRESH<br>
+      <span class="gold">CUTS.</span><br>
+      <span class="outline">SHARP</span><br>
+      BLENDZ.
+    </h1>
+    <p class="hero-desc">Where every cut tells a story. Walk in looking good, walk out looking legendary. Expert fades, sharp lineups, and clean blends — every single time.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-gold">Book Your Cut</a>
+      <a href="#services" class="btn-outline">See Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="h-stat-num">10+</span>
+        <div class="h-stat-label">Years Cutting</div>
+      </div>
+      <div>
+        <span class="h-stat-num">5K+</span>
+        <div class="h-stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <span class="h-stat-num">4.9★</span>
+        <div class="h-stat-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-lines">
+    <div class="barber-pole"></div>
+    <div class="hero-visual-box">
+      <span class="scissors-icon">✂️</span>
+      <h3>Walk-ins Welcome</h3>
+      <p>No appointment needed</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">FRESH FADES <span class="ticker-dot"></span></span>
+    <span class="ticker-item">SHARP LINEUPS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">BEARD TRIMS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">HOT TOWEL SHAVES <span class="ticker-dot"></span></span>
+    <span class="ticker-item">KIDS CUTS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">WALK-INS WELCOME <span class="ticker-dot"></span></span>
+    <span class="ticker-item">OPEN 7 DAYS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">FRESH FADES <span class="ticker-dot"></span></span>
+    <span class="ticker-item">SHARP LINEUPS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">BEARD TRIMS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">HOT TOWEL SHAVES <span class="ticker-dot"></span></span>
+    <span class="ticker-item">KIDS CUTS <span class="ticker-dot"></span></span>
+    <span class="ticker-item">WALK-INS WELCOME <span class="ticker-dot"></span></span>
+    <span class="ticker-item">OPEN 7 DAYS <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">What We Do</p>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Classic Haircut</div>
+      <p class="service-desc">Precision cut tailored to your style. Includes shampoo, cut, and style. Every time, on point.</p>
+      <div class="service-price">$25 <small>/ cut</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">⚡</span>
+      <div class="service-name">Fade & Blend</div>
+      <p class="service-desc">Smooth skin fades to high fades — we blend it all seamlessly. Our most popular service.</p>
+      <div class="service-price">$35 <small>/ cut</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🪒</span>
+      <div class="service-name">Beard Trim & Shape</div>
+      <p class="service-desc">Clean lines, sharp edges, perfect shape. Get your beard looking as clean as your cut.</p>
+      <div class="service-price">$20 <small>/ trim</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">🔥</span>
+      <div class="service-name">Hot Towel Shave</div>
+      <p class="service-desc">Old school straight razor shave with hot towel treatment. The ultimate grooming experience.</p>
+      <div class="service-price">$40 <small>/ shave</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">👦</span>
+      <div class="service-name">Kids Cut</div>
+      <p class="service-desc">Patient, friendly cuts for the little ones. We make sure every kid leaves with a smile.</p>
+      <div class="service-price">$18 <small>/ cut</small></div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">👑</span>
+      <div class="service-name">Full Groom Package</div>
+      <p class="service-desc">The works — haircut, fade, beard trim, hot towel, and styling. Leave looking like royalty.</p>
+      <div class="service-price">$75 <small>/ package</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div class="about-left">
+    <div class="about-visual">
+      <span class="about-visual-icon">💈</span>
+      <p>Xquisite Blendz Barbershop</p>
+    </div>
+    <div class="about-badge">
+      <strong>10+</strong>
+      Years of Excellence
+    </div>
+  </div>
+  <div class="about-right">
+    <p class="section-tag">Our Story</p>
+    <h2>More Than Just A <span>Cut</span></h2>
+    <p>Xquisite Blendz isn't just a barbershop — it's a community. Located right here in Abilene, TX, we've been serving the community with top-quality cuts, fades, and grooming services for over a decade.</p>
+    <p>Our barbers are artists who take pride in their craft. Whether you want a classic cut or something fresh and creative, we've got you covered every single time.</p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        Experienced, licensed barbers
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        Walk-ins always welcome
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        Clean, sanitized tools every cut
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        Open 7 days a week
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">Client Love</p>
+      <h2 class="section-title">What They Say</h2>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Best fade I've ever gotten in Abilene. The attention to detail is unreal — my lineup was so sharp it looked drawn on. I won't go anywhere else.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">DW</div>
+        <div>
+          <div class="author-name">DeShawn W.</div>
+          <div class="author-location">Abilene, TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Been coming here for 4 years straight. These guys know my style without me even saying anything. That's what I call a real barbershop relationship.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MJ</div>
+        <div>
+          <div class="author-name">Marcus J.</div>
+          <div class="author-location">Abilene, TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Brought my son here for the first time and the barber was so patient with him. He left with the cleanest cut and now he asks to come back every week!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">TR</div>
+        <div>
+          <div class="author-name">Tony R.</div>
+          <div class="author-location">Abilene, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-left">
+    <p class="section-tag">Get In The Chair</p>
+    <h2>Book Your <span>Cut</span> Today</h2>
+    <p>Ready to look your best? Book your appointment below or just walk in — we always make time for you.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        3630 N 6th St, Abilene, TX 79603
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        (325) 670-0479
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        Mon–Sat: 9am–7pm &nbsp;|&nbsp; Sun: 11am–5pm
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💈</div>
+        Walk-ins Always Welcome
+      </div>
+    </div>
+  </div>
+  <div class="booking-form">
+    <h3>Reserve Your Spot</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Marcus">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Johnson">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(325) 555-0000">
+    </div>
+    <div class="form-group">
+      <label>Service</label>
+      <select>
+        <option>Classic Haircut — $25</option>
+        <option>Fade & Blend — $35</option>
+        <option>Beard Trim & Shape — $20</option>
+        <option>Hot Towel Shave — $40</option>
+        <option>Kids Cut — $18</option>
+        <option>Full Groom Package — $75</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <select>
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+          <option>5:00 PM</option>
+          <option>6:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="submit-btn">Book My Appointment ✂️</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Xquisite <span>Blendz</span></div>
+  <div class="footer-copy">© 2025 Xquisite Blendz Barbershop, Abilene TX. All rights reserved.</div>
+  <div class="footer-social">
+    <a class="social-btn" href="#">📘</a>
+    <a class="social-btn" href="#">📸</a>
+    <a class="social-btn" href="#">🐦</a>
+  </div>
+</footer>
+
+</body>
+</html>
